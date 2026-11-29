@@ -50,7 +50,7 @@ const fmtTime = (s) => {
 const toDb = (g) => (g <= 0.0001 ? '-∞' : (20 * Math.log10(g)).toFixed(1));
 
 const PALETTE = ['#b4ff39', '#39ffd2', '#3dafff', '#8b7bff', '#ff5fd2', '#ff5470', '#ff9f43', '#ffe14d', '#e6e8ee'];
-const ACCENTS = ['#ffd21f', '#b4ff39', '#39ffd2', '#3dafff', '#8b7bff', '#ff5fd2', '#ff5470', '#ff9f43'];
+const ACCENTS = ['#fcc800', '#b4ff39', '#39ffd2', '#3dafff', '#8b7bff', '#ff5fd2', '#ff5470', '#ff9f43'];
 
 /* ============================== state ============================== */
 const DEFAULT_SETTINGS = {
@@ -69,7 +69,7 @@ const DEFAULT_SETTINGS = {
   playMode: 'overlap',
   ptt: { enabled: false, key: '', preDelay: 90, release: 250 },
   hotkeys: { stopAll: '', toggleMic: '', togglePassthrough: '' },
-  accent: '#ffd21f',
+  accent: '#fcc800',
   padSize: 'm',
   layout: 'grid',         // 'grid' (pads) | 'list' (table)
   memory: 'balanced',     // audio cache size: 'low' | 'balanced' | 'fast'
@@ -1839,6 +1839,7 @@ async function boot() {
   lib = stored ? mergeDeep(defaultLib(), stored) : defaultLib();
   if (stored) { lib.categories = stored.categories || []; lib.sounds = stored.sounds || []; lib.recent = stored.recent || []; }
   lib.settings = mergeDeep(DEFAULT_SETTINGS, lib.settings);
+  if (lib.settings.accent === '#ffd21f') lib.settings.accent = '#fcc800'; // old default -> EZ Reticle yellow
   try { hotkeyBackend = await api.hotkeyBackend(); } catch { /* noop */ }
   try { hwAccel = await api.getHardwareAcceleration(); } catch { /* noop */ }
   try { apoAvail = !!(api.apo && await api.apo.available()); } catch { apoAvail = false; }

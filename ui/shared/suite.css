@@ -2,19 +2,19 @@
 .ez-tabs { display: flex; gap: 4px; margin: 0 10px; align-self: center; }
 .ez-tab {
   display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 12px;
-  border-radius: 8px; border: 1px solid transparent; background: transparent; color: #9a9ca4;
+  border-radius: 8px; border: 1px solid transparent; background: transparent; color: #9a9a9a;
   font: 600 12px/1 "Segoe UI", system-ui, sans-serif; letter-spacing: .3px; cursor: pointer;
 }
 .ez-tab svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
 .ez-tab:hover { color: #eee; background: rgba(255, 255, 255, .05); }
-.ez-tab.on { color: #0b0b0b; background: var(--accent, #ffd21f); }
+.ez-tab.on { color: #0b0b0b; background: var(--accent, #fcc800); }
 
 /* The crosshair page gets its own bar (the soundboard reuses its title bar). */
 .ez-bar {
   grid-column: 1 / -1; height: 40px; display: flex; align-items: center; gap: 4px;
   padding-left: 14px; background: #0a0a0a; border-bottom: 1px solid #222; user-select: none;
 }
-.ez-brand { display: flex; align-items: center; gap: 9px; color: #ffd21f; font: 800 13px/1 "Segoe UI", system-ui, sans-serif; letter-spacing: 1.4px; }
+.ez-brand { display: flex; align-items: center; gap: 9px; color: var(--accent, #fcc800); font: 800 13px/1 "Segoe UI", system-ui, sans-serif; letter-spacing: 1.4px; }
 .ez-brand span { color: #eee; }
 .ez-mark { width: 44px; height: 16px; flex: none; }
 .ez-flex { flex: 1; align-self: stretch; }
